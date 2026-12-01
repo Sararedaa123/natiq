@@ -1,0 +1,53 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title data-i18n="t.videos">Natiq</title>
+<link rel="icon" type="image/png" href="assets/logo-symbol.png"><link rel="stylesheet" href="style.css">
+<style>
+#prev{width:100%;max-width:480px;aspect-ratio:4/3;background:#000;border-radius:8px;display:block}
+#words .w{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+#words .w input{width:180px}#words .w select{width:auto}
+#log{max-height:260px;overflow:auto;font-size:13px;white-space:pre-wrap}
+</style>
+<script src="lang/en.js"></script><script src="lang/ar.js"></script><script src="i18n.js"></script></head><body data-page="videos">
+<header class="top"><div class="brand"><img class="logo-sym" src="assets/logo-symbol.png" alt="Natiq" data-fb="Natiq"><h1 class="serif" data-i18n="vid.h"></h1><nav class="tabs"><a href="admin.html" data-i18n="nav.signs"></a><a class="on" href="videos.html" data-i18n="nav.videos"></a><a href="phrases.html" data-i18n="nav.phrases"></a><a href="team.html" data-i18n="nav.team"></a></nav></div><div class="row"><span class="mut" id="who"></span><button class="ghost" onclick="location.href='index.html'" data-i18n="adm.home"></button><span id="langSlot"></span></div></header>
+<div class="wrap" id="boot"><p class="mut" data-i18n="adm.checking"></p></div>
+<div class="wrap" id="app" style="display:none">
+
+<div class="card"><h2 class="serif" data-i18n="vid.pick.h"></h2>
+ <p class="mut" data-i18n-html="vid.pick.p"></p>
+ <div class="row">
+  <button id="pickDir" data-i18n="vid.pick.dir"></button>
+  <button class="ghost" id="pickFiles" data-i18n="vid.pick.files"></button>
+  <input type="file" id="dir" webkitdirectory multiple style="display:none">
+  <input type="file" id="files" accept="video/*" multiple style="display:none">
+ </div>
+ <div class="row" style="margin-top:12px">
+  <label class="mut" data-i18n="vid.lang"></label><select id="lg" style="width:auto"><option value="ar">العربية</option><option value="en">English</option></select>
+  <label class="mut" data-i18n="vid.type"></label><select id="tp" style="width:auto"><option value="word" data-i18n="adm.t.word"></option><option value="still" data-i18n="adm.t.still"></option><option value="letter" data-i18n="adm.t.letter"></option><option value="number" data-i18n="adm.t.number"></option><option value="command" data-i18n="adm.t.command"></option></select>
+  <input id="cat" list="cats" data-i18n-ph="adm.cat" style="width:170px"><datalist id="cats"></datalist>
+ </div>
+ <div class="row" style="margin-top:8px">
+  <label class="mut"><input type="checkbox" id="mirror" style="width:auto"> <span data-i18n="vid.mirror"></span></label>
+  <label class="mut"><input type="checkbox" id="extra" style="width:auto"> <span data-i18n="vid.extra"></span></label>
+ </div>
+</div>
+
+<div class="card" id="listCard" style="display:none"><h2 class="serif"><span data-i18n="vid.words.h"></span> <span class="mut" id="sum"></span></h2>
+ <p class="mut" data-i18n="vid.words.p"></p>
+ <div id="words"></div>
+ <div class="row" style="margin-top:12px">
+  <button id="go" data-i18n="vid.go"></button>
+  <button class="ghost" id="stop" style="display:none" data-i18n="vid.stop"></button>
+  <label class="mut"><input type="checkbox" id="saveSrv" checked style="width:auto"> <span data-i18n="vid.save"></span></label>
+  <button class="ghost" id="dl" disabled data-i18n="vid.dl"></button>
+ </div>
+ <p class="mut" data-i18n="vid.dl.p"></p>
+</div>
+
+<div class="card" id="runCard" style="display:none"><h2 class="serif" data-i18n="vid.run.h"></h2>
+ <canvas id="prev" width="640" height="480"></canvas>
+ <p id="msg"></p>
+ <div id="log" class="mut"></div>
+</div>
+
+</div>
+<script>L.apply()</script><script type="module" src="videos.js"></script></body></html>

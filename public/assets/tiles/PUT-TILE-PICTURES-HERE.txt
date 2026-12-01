@@ -1,0 +1,6 @@
+Optional pictures for the three home-page blocks. Put files here with these names:
+  start.jpg    -> "Start a conversation" block (also used when a chat is active)
+  join.jpg     -> "Join a chat" block
+  recent.jpg   -> "Recent chats" block
+.jpg, .jpeg, .png or .webp all work. Landscape, about 1200x800 px, under ~300 KB is ideal.
+No file = the block keeps its plain color. To change a picture, just replace the file.

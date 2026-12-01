@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="t.index">Natiq</title>
+<meta name="description" data-i18n-content="meta.desc" content="Natiq">
+<meta property="og:site_name" content="Natiq"><meta property="og:title" data-i18n-content="t.index" content="Natiq"><meta property="og:description" data-i18n-content="meta.desc" content="Natiq">
+<link rel="icon" type="image/png" href="assets/logo-symbol.png"><link rel="stylesheet" href="style.css">
+<script src="lang/en.js"></script><script src="lang/ar.js"></script><script src="i18n.js"></script></head><body class="home">
+<header class="top"><a class="brand" href="index.html"><img class="logo-full" src="assets/logo-full.png" alt="Natiq" data-fb="Natiq"></a>
+<nav class="nav"><a href="#start" data-i18n="nav.start">Start</a><a href="#how" data-i18n="nav.how">How it works</a><a href="admin.html" id="adminBtn" data-i18n="nav.admin">Admin</a><span class="code" id="code" style="display:none"></span><span id="langSlot"></span></nav></header>
+<main>
+<section class="hero"><img class="logo-sym big-sym" src="assets/logo-symbol.png" alt="" data-fb=""><h2 class="serif" data-i18n="hero.h"></h2><p data-i18n="hero.p"></p></section>
+<section class="strip">
+<div class="tile c-yellow" id="start" data-img="start"><div><h3 class="serif" data-i18n="start.h"></h3><p data-i18n="start.p"></p></div><div><button class="big" id="create" data-i18n="start.create"></button><p class="mut" id="blocked" style="display:none" data-i18n="start.blocked"></p></div></div>
+<div class="tile c-sky" id="joinCard" data-img="join"><div><h3 class="serif" data-i18n="join.h"></h3><p data-i18n="join.p"></p></div><div class="row"><input id="joinCode" data-i18n-ph="join.ph" maxlength="6" dir="ltr" style="width:140px;text-transform:uppercase"><button class="ghost" id="join" data-i18n="join.btn"></button></div></div>
+<div class="tile c-yellow" id="active" style="display:none" data-img="start"><div><h3 class="serif" data-i18n-html="active.h"></h3><p data-i18n="active.p"></p></div><div class="row"><button class="ghost" data-open="customer" data-i18n="active.customer"></button><button class="ghost" data-open="employee" data-i18n="active.employee"></button><button class="bad" id="end" data-i18n="active.end"></button></div></div>
+<div class="tile c-coral" data-img="recent"><div><h3 class="serif" data-i18n="recent.h"></h3><p data-i18n="recent.p"></p></div><div id="recent" class="chips"></div></div>
+</section>
+<div class="tools"><button class="ghost small" id="tcam" data-i18n="chk.cam"></button><button class="ghost small" id="tmic" data-i18n="chk.mic"></button><button class="ghost small" id="tcheck" data-i18n="demo.btn"></button><span id="chk" class="mut"></span></div>
+<div id="demo" class="demo" style="display:none" role="status"></div>
+<section class="how" id="how"><div><h3 class="serif" data-i18n="how.sign.h"></h3><p data-i18n="how.sign.p"></p></div><div><h3 class="serif" data-i18n="how.reply.h"></h3><p data-i18n="how.reply.p"></p></div><div><h3 class="serif" data-i18n="how.private.h"></h3><p data-i18n="how.private.p"></p></div></section>
+</main>
+<footer class="foot"><img class="logo-sym" src="assets/logo-symbol.png" alt="" data-fb=""><p class="serif foot-t" data-i18n="hero.h"></p>
+<nav class="fnav"><a href="#start" data-i18n="nav.start"></a><a href="#how" data-i18n="nav.how"></a><a href="admin.html" data-i18n="nav.admin"></a></nav><p class="mut">© <span data-year></span> Natiq</p></footer>
+<script>L.apply()</script><script src="app.js"></script><script src="index.js"></script></body></html>

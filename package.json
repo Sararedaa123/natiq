@@ -1,0 +1,15 @@
+{
+  "name": "natiq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.1",
+    "nodemailer": "^10.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

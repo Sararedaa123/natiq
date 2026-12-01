@@ -1,0 +1,4 @@
+Put your two logo files in this folder with exactly these names:
+  logo-full.png     -> logo together with the Natiq title
+  logo-symbol.png   -> the symbol only (also used as the browser tab icon)
+Until they are here, the site shows the plain text "Natiq" instead (no fake logo).
