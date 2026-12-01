@@ -28,15 +28,38 @@ let groups=[], results={}, stopping=false, tracker=null, TS=0;
 // ---------- which word is each video?
 // The word in the file name ("hello_03.mp4", "hello (2).mp4"; numbers at the end are ignored).
 // If a file has no word ("1.mp4") or only a generic one ("clip3.mp4", "video_2.mp4"), its folder is the word ("hello/1.mp4").
+// Datasets often number their videos ("23003.mp4", folder "0071") and keep the words in a separate list:
+// load that list (CSV / text: number,word per line) and the numbers are turned into words.
 const GENERIC=/^(clip|video|vid|sample|take|rec|record|recording|movie|mov|img|file|untitled|sign)$/i;
-const stemWord=name=>name.replace(/\.[^.]+$/,'').replace(/[\s_.\-]*\(?\d+\)?$/,'').replace(/[\s_.\-]+$/,'').trim();
+const EXT=/(\s*[.۔٫]\s*(mp4|webm|mov|m4v|ogv|ogg|mkv|avi|mpg|mpeg|3gp|wmv|flv))+\s*$/i;
+// hidden direction marks, Arabic-Indic digits -> 0-9, and any video extension(s) at the end are removed
+const clean=s=>String(s).replace(/[​-‏‪-‮⁦-⁩﻿]/g,'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6f0).replace(EXT,'').trim();
+const stemWord=name=>clean(name).replace(/\.[^.\s]{1,5}$/,'').replace(/[\s_.\-]*\(?\d+\)?$/,'').replace(/[\s_.\-]+$/,'').trim();
+let labels={};
+const label=id=>{id=clean(id);return labels[id]||(/^\d+$/.test(id)?labels[String(+id)]:null)||null};
 function wordOf(f){
- const parts=(f.webkitRelativePath||f.name).split('/'),w=stemWord(parts[parts.length-1]),folder=parts.length>=2?parts[parts.length-2].trim():'';
- return (!w||GENERIC.test(w))&&folder?folder:(w||folder||parts[parts.length-1]);
+ const parts=(f.webkitRelativePath||f.name).split('/'),file=parts[parts.length-1],stem=clean(file).replace(/\.[^.\s]{1,5}$/,''),folder=parts.length>=2?clean(parts[parts.length-2]):'';
+ // 1. a word list was loaded: look up the file number ("23003"), then the folder number ("0071")
+ const fromList=label(stem)||label(stem.replace(/[\s_.\-]*\(?\d+\)?$/,''))||(folder&&label(folder));if(fromList)return fromList;
+ // 2. the word in the file name; 3. the folder when the file has no word ("1.mp4", "clip3.mp4")
+ const w=stemWord(file),digits=stem.replace(/[\s_.\-()]/g,'');
+ if(!w&&/^\d{4,}$/.test(digits))return stem;   // a long number is a dataset ID ("23003.mp4"), not a take of the folder's word
+ if((!w||GENERIC.test(w))&&folder)return folder;
+ return w||stem;   // only a number and no list: shown with a warning so it can be renamed
 }
+const looksLikeId=n=>/^[\d\s_.\-]+$/.test(n)&&n.replace(/\D/g,'').length>=3;
+let lastFiles=null;
+$('#pickLabels').onclick=()=>$('#labelsFile').click();
+$('#labelsFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const txt=await f.text();labels={};let n=0;
+ for(const line of txt.split(/\r?\n/)){const c=line.split(/[,;\t|]/).map(x=>x.trim().replace(/^"|"$/g,''));if(c.length<2)continue;
+  const id=clean(c[0]),w=c.slice(1).map(clean).find(x=>x&&!/^\d+$/.test(x));if(!id||!w||!/\d/.test(id))continue;labels[id]=w;labels[String(+id)]=labels[String(+id)]||w;n++}
+ $('#labelsInfo').textContent=n?T('vid.lab.ok',{n,f:f.name}):T('vid.lab.none');
+ if(lastFiles)pick(lastFiles)};
 function pick(files){
+ files=[...files];lastFiles=files;
  const vids=[...files].filter(f=>VIDEO_RE.test(f.name)||/^video\//.test(f.type));
- const by={};for(const f of vids){const w=wordOf(f).toLowerCase();if(w)(by[w]=by[w]||[]).push(f)}
+ const by={};for(const f of vids){const w=clean(wordOf(f)).toLowerCase();if(w)(by[w]=by[w]||[]).push(f)}
  groups=Object.entries(by).sort((a,b)=>a[0].localeCompare(b[0])).map(([name,files])=>({name,files,type:$('#tp').value}));
  results={};$('#dl').disabled=true;draw();
  $('#listCard').style.display='';
@@ -51,8 +74,8 @@ function draw(){
  const box=$('#words');box.innerHTML='';
  groups.forEach(g=>{
   const row=document.createElement('div');row.className='w';
-  const nm=document.createElement('input');nm.value=g.name;nm.dir='auto';nm.oninput=()=>{g.name=nm.value.trim().toLowerCase()};
-  const tp=document.createElement('select');['word','still','letter','number','command'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=T('adm.t.'+v);tp.append(o)});tp.value=g.type;tp.onchange=()=>{g.type=tp.value};
+  const nm=document.createElement('input');nm.value=g.name;nm.dir='auto';const flag=()=>{const b=looksLikeId(g.name)&&g.type!=='number';nm.style.borderColor=b?'var(--bad)':'';nm.title=b?T('vid.e.id'):''};nm.oninput=()=>{g.name=clean(nm.value).toLowerCase();flag()};flag();
+  const tp=document.createElement('select');['word','still','letter','number','command'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=T('adm.t.'+v);tp.append(o)});tp.value=g.type;tp.onchange=()=>{g.type=tp.value;flag()};
   const n=document.createElement('span');n.className='mut';n.textContent=T('vid.nvid',{n:g.files.length});
   const st=document.createElement('span');st.className='mut grow';g.el=st;if(g.status)st.textContent=g.status;
   row.append(nm,tp,n,st);box.append(row)});
@@ -126,6 +149,8 @@ $('#stop').onclick=()=>{stopping=true;$('#stop').disabled=true};
 $('#go').onclick=async()=>{
  if(!groups.length)return;
  const lang=$('#lg').value,cat=$('#cat').value.trim(),toSrv=$('#saveSrv').checked,extra=$('#extra').checked;
+ groups.forEach(g=>g.name=clean(g.name).toLowerCase());
+ if(groups.some(g=>looksLikeId(g.name)&&g.type!=='number')){msg(T('vid.e.id'));draw();return}
  const bad=groups.find(g=>!g.name||g.name.length>200||/[\u0000-\u001f]/.test(g.name));if(bad){msg(T('vid.e.name'));return}
  const keys=groups.map(g=>L.signKey(g.name,lang));if(new Set(keys).size<keys.length){msg(T('vid.e.dup'));return}
  stopping=false;$('#go').disabled=true;$('#stop').style.display='';$('#stop').disabled=false;$('#runCard').style.display='';$('#log').textContent='';results={};

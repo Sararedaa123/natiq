@@ -21,6 +21,11 @@
   <input type="file" id="files" accept="video/*" multiple style="display:none">
  </div>
  <div class="row" style="margin-top:12px">
+  <button class="ghost small" id="pickLabels" data-i18n="vid.lab.btn"></button>
+  <input type="file" id="labelsFile" accept=".csv,.txt,.tsv,text/csv,text/plain" style="display:none">
+  <span class="mut" id="labelsInfo" data-i18n="vid.lab.p"></span>
+ </div>
+ <div class="row" style="margin-top:12px">
   <label class="mut" data-i18n="vid.lang"></label><select id="lg" style="width:auto"><option value="ar">العربية</option><option value="en">English</option></select>
   <label class="mut" data-i18n="vid.type"></label><select id="tp" style="width:auto"><option value="word" data-i18n="adm.t.word"></option><option value="still" data-i18n="adm.t.still"></option><option value="letter" data-i18n="adm.t.letter"></option><option value="number" data-i18n="adm.t.number"></option><option value="command" data-i18n="adm.t.command"></option></select>
   <input id="cat" list="cats" data-i18n-ph="adm.cat" style="width:170px"><datalist id="cats"></datalist>

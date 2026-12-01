@@ -1,6 +1,9 @@
 // English texts and English content. Same keys as ar.js.
 (window.I18N = window.I18N || {}).en = {
 ui: {
+ 'vid.lab.btn':'📄 Word list (optional)','vid.lab.p':'Videos named with numbers (23003.mp4)? Load the dataset\'s list: a CSV with number,word on each line (in Excel: Save As → CSV UTF-8).',
+ 'vid.lab.ok':'✅ {n} words loaded from {f}','vid.lab.none':'⚠ No "number,word" lines found in that file.',
+ 'vid.e.id':'Some names are only numbers. Type the real word in the red boxes, or load the word list.',
  't.videos':'Videos · Natiq','nav.videos':'Videos','vid.h':'Signs from videos',
  'vid.pick.h':'1. Choose your videos',
  'vid.pick.p':'Each video should show <b>one sign</b>. Name them either with <b>one folder per word</b> (<code>hello/1.mp4</code>, <code>hello/2.mp4</code>) or with the <b>word in the file name</b> (<code>hello_1.mp4</code>, <code>hello (2).mp4</code>). The numbers at the end are ignored. MP4 or WebM work best.',
